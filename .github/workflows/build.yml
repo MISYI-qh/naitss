@@ -17,7 +17,17 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
-      - run: gradle assembleDebug --no-daemon
+      - name: Build
+        run: |
+          set -o pipefail
+          gradle assembleDebug --no-daemon 2>&1 | tee build.log
+      - name: Simpan log bila gagal
+        if: failure()
+        run: |
+          mkdir /tmp/l && cp build.log /tmp/l/build.log && cd /tmp/l
+          git init -q -b buildlog && git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add . && git commit -q -m log
+          git push -f https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git buildlog
       - name: Publish release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
