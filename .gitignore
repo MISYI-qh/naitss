@@ -1,0 +1,6 @@
+target/
+*.apk
+local.properties
+.gradle/
+build/
+.idea/
