@@ -11,6 +11,8 @@ Terinspirasi OpenAI Skydive, tetapi untuk HP.
 | --- | --- |
 | `core/` inti agen (Rust) | selesai tahap 1, 12 tes lulus |
 | Klien HTTPS nyata (`--features http`, ureq + rustls) | selesai, 3 tes lulus lawan server lokal tiruan |
+| Jembatan JSON Rust-Kotlin (`core/src/bridge.rs`) | selesai, 6 tes lulus |
+| Lapisan JNI (`android-bridge/`) | selesai, diuji di JVM sungguhan (`tests/jvm/run.sh`) |
 | `android/` aplikasi (Kotlin) | belum |
 | Overlay tombol muka dan kursor | belum (desain ada di `docs/ARCHITECTURE.md`) |
 | Input suara | belum |
@@ -30,8 +32,19 @@ Loop: lihat layar, putuskan, aksi, ulangi sampai selesai.
 ```
 cd core
 cargo test                    # 12 tes inti
-cargo test --features http    # + 3 tes klien HTTP
+cargo test --features http    # + 3 tes klien HTTP (total 21)
 cargo build --release   # profil rilis sudah dioptimalkan untuk ukuran kecil
+```
+
+## Jembatan ke Android
+
+Semua lalu lintas antara Kotlin dan Rust berupa string JSON lewat satu pintu: `bridge::run_json`.
+Kotlin menyediakan `NativeBridge` (`observe`, `perform`, `confirm`, `ask`, `notify`, `http`).
+HTTP dikerjakan sisi Kotlin, jadi Rust di Android tidak perlu membawa TLS (ukuran lebih kecil).
+Metode yang mengembalikan String boleh mengembalikan teks berawalan `!ERR:` untuk menandakan gagal.
+
+```
+cd android-bridge && ./tests/jvm/run.sh
 ```
 
 ## Prinsip

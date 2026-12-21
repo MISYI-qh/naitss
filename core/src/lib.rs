@@ -2,6 +2,7 @@
 //! antarmuka pengguna masuk lewat trait, sehingga seluruh logika bisa dites di PC.
 pub mod action;
 pub mod agent;
+pub mod bridge;
 pub mod error;
 #[cfg(feature = "http")]
 pub mod http;

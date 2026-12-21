@@ -31,7 +31,7 @@ Suara / Chat
 
 ## Berikutnya
 
-1. Proyek Android + AccessibilityService yang mengimplementasikan `Device`
+1. Proyek Android (sisi Kotlin dari `NativeBridge`) + AccessibilityService yang mengimplementasikan `Device`
 2. Overlay muka dan kursor
 3. Suara (speech-to-text di HP) dan chat
 4. Layar pengaturan API key multi-provider (disimpan terenkripsi di HP)

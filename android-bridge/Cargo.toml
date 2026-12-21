@@ -1,0 +1,19 @@
+[package]
+name = "naitss-jni"
+version = "0.1.0"
+edition = "2021"
+description = "Lapisan JNI tipis: menghubungkan naitss-core (Rust) ke Kotlin"
+
+[lib]
+name = "naitss_jni"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+naitss-core = { path = "../core" }
+jni = "0.21"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
