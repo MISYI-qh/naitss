@@ -31,9 +31,10 @@ Suara / Chat
 
 ## Berikutnya
 
-1. Klien HTTP HTTPS (ureq + rustls) atau jembatan ke OkHttp
-2. Proyek Android + AccessibilityService yang mengimplementasikan `Device`
-3. Overlay muka dan kursor
-4. Suara (speech-to-text di HP) dan chat
-5. Layar pengaturan API key multi-provider (disimpan terenkripsi di HP)
-6. Screenshot opsional untuk layar yang pohon aksesibilitasnya miskin
+1. Proyek Android + AccessibilityService yang mengimplementasikan `Device`
+2. Overlay muka dan kursor
+3. Suara (speech-to-text di HP) dan chat
+4. Layar pengaturan API key multi-provider (disimpan terenkripsi di HP)
+5. Screenshot opsional untuk layar yang pohon aksesibilitasnya miskin
+
+Catatan build: `Cargo.lock` di-commit dengan versi dependensi yang dikunci (mis. `url 2.5.0`) agar bisa dibangun dengan Rust/Cargo 1.75. Dengan toolchain yang lebih baru kunci ini boleh dilonggarkan.

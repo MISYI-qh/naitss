@@ -3,6 +3,8 @@
 pub mod action;
 pub mod agent;
 pub mod error;
+#[cfg(feature = "http")]
+pub mod http;
 pub mod prompt;
 pub mod provider;
 pub mod safety;
