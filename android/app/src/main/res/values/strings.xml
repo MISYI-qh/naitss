@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Naitss</string>
+    <string name="a11y_description">Memungkinkan Naitss membaca layar lalu mengetuk, menggeser, dan mengetik atas perintah Anda. Aksi sensitif seperti kirim, bayar, dan hapus selalu meminta persetujuan Anda terlebih dahulu.</string>
+</resources>
